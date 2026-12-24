@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; base-uri 'none'; form-action https://formspree.io; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 <title>Qantara · Ciberseguridad poscuántica para empresas | Revisión qscan</title>
@@ -393,16 +393,31 @@ footer a:hover{color:var(--claro)}
         <li><b>Redes</b>Instagram <a href="https://www.instagram.com/qantara.security/" rel="noopener noreferrer">@qantara.security</a></li>
       </ul>
     </div>
-    <div class="mailbox">
-      <h3>Escríbanos</h3>
-      <p>Para preparar la primera conversación nos ayuda saber:</p>
-      <ul>
-        <li>A qué se dedica su empresa.</li>
-        <li>Qué servicios le gustaría revisar (web, portal de clientes, conexiones con terceros…).</li>
-        <li>Qué información debe seguir protegida durante más años.</li>
-      </ul>
-      <a class="btn p" href="mailto:contacto@qantara-tech.com?subject=Quiero%20informaci%C3%B3n%20sobre%20un%20piloto">Enviar un correo</a>
-    </div>
+    <form action="https://formspree.io/f/mqpbgvna" method="POST" accept-charset="UTF-8">
+      <input type="hidden" name="_subject" value="Nuevo mensaje desde la web de Qantara">
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <div class="two">
+        <label for="nombre">Nombre<input id="nombre" name="nombre" autocomplete="name" required maxlength="100"></label>
+        <label for="empresa">Empresa<input id="empresa" name="empresa" autocomplete="organization" maxlength="120"></label>
+      </div>
+      <div class="two">
+        <label for="email">Correo<input id="email" name="email" type="email" autocomplete="email" required maxlength="150"></label>
+        <label for="tel">Teléfono (opcional)<input id="tel" name="telefono" type="tel" autocomplete="tel" maxlength="30"></label>
+      </div>
+      <label for="interes">Me interesa
+        <select id="interes" name="interes">
+          <option>Un piloto de qscan</option>
+          <option>Proteger una aplicación con qshield</option>
+          <option>Que se encarguen ustedes (no tengo equipo técnico)</option>
+          <option>Entender el riesgo para mi empresa</option>
+          <option>Otra consulta</option>
+        </select>
+      </label>
+      <label for="msg">Mensaje<textarea id="msg" name="mensaje" required maxlength="3000" placeholder="Cuéntenos brevemente su empresa y qué le preocupa"></textarea></label>
+      <label class="chk" for="priv"><input id="priv" name="acepta_privacidad" type="checkbox" value="sí" required> <span>He leído la <a href="/privacidad.html">política de privacidad</a> y acepto que Qantara use estos datos solo para responderme.</span></label>
+      <button class="btn p" type="submit">Enviar mensaje</button>
+      <p class="note">El formulario se envía a través de Formspree, nuestro proveedor de formularios. Si lo prefiere, escríbanos directamente a contacto@qantara-tech.com.</p>
+    </form>
   </div>
 </section>
 </main>
